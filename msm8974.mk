@@ -357,7 +357,7 @@ PRODUCT_PACKAGES += \
     wpa_supplicant.conf \
     wpa_supplicant_overlay.conf \
     p2p_supplicant_overlay.conf \
-    conn_init
+    libwcnss_qmi
 
 PRODUCT_PACKAGES += \
     wcnss_service \
