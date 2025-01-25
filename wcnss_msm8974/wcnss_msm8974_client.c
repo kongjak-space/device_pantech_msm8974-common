@@ -70,6 +70,12 @@ int wcnss_qmi_get_wlan_address(unsigned char *pBdAddr)
         return FAILED;
     }
 
+    for (int i = 0; i < 3; i++) {
+        unsigned char temp = pBdAddr[i];
+        pBdAddr[i] = pBdAddr[5 - i];
+        pBdAddr[5 - i] = temp;
+    }
+
     ALOGI("Found MAC address: %02hhx:%02hhx:%02hhx:%02hhx:%02hhx:%02hhx\n",
             pBdAddr[0],
             pBdAddr[1],
