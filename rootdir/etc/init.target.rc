@@ -295,7 +295,7 @@ service adsprpcd /vendor/bin/adsprpcd
 
 service wcnss-service /vendor/bin/wcnss_service
     class main
-    user system
+    user root
     group system wifi oem_2950 diag radio
     oneshot
 
