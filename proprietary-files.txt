@@ -138,6 +138,12 @@ vendor/lib/libchromatix_skuf_ov5648_p5v23c_default_video.so
 vendor/lib/libchromatix_skuf_ov5648_p5v23c_preview.so
 vendor/lib/libchromatix_skuf_ov5648_p5v23c_snapshot.so
 
+# JPEG encoder - original Pantech vendor a0a535e81f1e7944028eca3c20005b93ad132644
+vendor/lib/libjpegehw.so
+vendor/lib/libmmjpeg.so
+vendor/lib/libmmqjpeg_codec.so
+vendor/lib/libqomx_jpegenc.so
+
 # DRM
 lib/libdrmdecrypt.so:vendor/lib/libdrmdecrypt.so
 vendor/lib/drm/libdrmwvmplugin.so

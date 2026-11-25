@@ -916,7 +916,7 @@ OMX_ERRORTYPE mm_jpeg_session_config_thumbnail(mm_jpeg_job_session_t* p_session)
   thumbnail_info.scaling_enabled = 1;
   thumbnail_info.input_width = p_thumb_dim->src_dim.width;
   thumbnail_info.input_height = p_thumb_dim->src_dim.height;
-  thumbnail_info.quality = p_params->thumb_quality;
+  thumbnail_info.rotation = (OMX_U32)p_jobparams->rotation;
 
   if ((p_main_dim->src_dim.width < p_thumb_dim->src_dim.width) ||
     (p_main_dim->src_dim.height < p_thumb_dim->src_dim.height)) {
