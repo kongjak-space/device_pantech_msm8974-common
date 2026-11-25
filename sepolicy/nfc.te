@@ -1,3 +1,4 @@
-allow nfc device:chr_file { ioctl open read write };
+allow nfc nfc_device:chr_file { ioctl open read write };
 allow nfc firmware_file:file execute;
+allow nfc firmware_file:lnk_file read;
 allow nfc tee_device:chr_file getattr;

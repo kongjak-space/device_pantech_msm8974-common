@@ -8,3 +8,6 @@ set_prop(vendor_init, vendor_rild_libpath_prop)
 # restorecon of /persist/.bt_nv.bin, from the labels older builds left
 allow vendor_init { persist_file bluetooth_data_file }:file { getattr relabelfrom };
 allow vendor_init persist_bluetooth_file:file relabelto;
+
+# NFC
+set_prop(vendor_init, nfc_prop)
