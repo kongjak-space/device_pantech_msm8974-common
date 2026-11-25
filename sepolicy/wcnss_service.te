@@ -1,3 +1,4 @@
 get_prop(wcnss_service, default_prop)
 allow wcnss_service block_device:blk_file { open read getattr };
 allow wcnss_service block_device:dir { search };
+allow wcnss_service persist_block_device:blk_file { open read getattr };

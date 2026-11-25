@@ -310,12 +310,6 @@ on post-fs-data
     chown system system /sys/class/graphics/fb0/hbm_ctl
     chmod 0664 /sys/class/graphics/fb0/hbm_ctl
 
-service conn_init /system/bin/conn_init
-    class late_start
-    user root
-    group system wifi
-    oneshot
-
 service ipo_daemon /system/bin/ipo_daemon
     class main
     group root system shell

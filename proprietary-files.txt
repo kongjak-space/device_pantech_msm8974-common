@@ -237,7 +237,6 @@ etc/permissions/qcrilhook.xml:vendor/etc/permissions/qcrilhook.xml|5a65b197fbc65
 framework/qcnvitems.jar:vendor/framework/qcnvitems.jar
 framework/qcrilhook.jar:vendor/framework/qcrilhook.jar
 lib/libmdmdetect.so:vendor/lib/libmdmdetect.so
-lib/libwcnss_qmi.so:vendor/lib/libwcnss_qmi.so
 -priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk
 vendor/etc/data/dsi_config.xml
 vendor/lib/libcneapiclient.so
