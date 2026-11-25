@@ -1,2 +1,5 @@
 # IMS P-CSCF and profile helper, run by rild in its own domain
 type qmi_pcscf_exec, exec_type, vendor_file_type, file_type;
+
+# /proc
+type proc_last_kmsg, fs_type, proc_type;

@@ -2,3 +2,4 @@ allow system_server init:binder call;
 allow system_server userspace_reboot_exported_prop:file { read open getattr };
 allow system_server unlabeled:file unlink;
 get_prop(system_server, build_bootimage_prop)
+allow system_server proc_last_kmsg:file r_file_perms;
