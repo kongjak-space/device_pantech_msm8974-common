@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<devices>
+    <device name="fpc1080"/>
+    <device name="fpc1080Mouse"/>
+    <device name="fpc1080TouchPad"/>
+</devices>
