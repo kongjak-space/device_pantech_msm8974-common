@@ -1,0 +1,31 @@
+cc_defaults {
+    name: "pantech_light_defaults",
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: ["Light.cpp", "service.cpp"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    shared_libs: [
+        "android.hardware.light@2.0",
+        "libbase",
+        "libhidlbase",
+        "libutils",
+    ],
+}
+
+cc_binary {
+    name: "android.hardware.light@2.0-service.ef56",
+    defaults: ["pantech_light_defaults"],
+    init_rc: ["android.hardware.light@2.0-service.ef56.rc"],
+}
+
+cc_binary {
+    name: "android.hardware.light@2.0-service.ef63",
+    defaults: ["pantech_light_defaults"],
+    init_rc: ["android.hardware.light@2.0-service.ef63.rc"],
+}
+
+cc_binary {
+    name: "android.hardware.light@2.0-service.ef65",
+    defaults: ["pantech_light_defaults"],
+    init_rc: ["android.hardware.light@2.0-service.ef65.rc"],
+}

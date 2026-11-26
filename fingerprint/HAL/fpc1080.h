@@ -30,11 +30,11 @@
 #define FPC1080_DEVICE "/dev/fpc1080"
 #define FPC1080_ENGINE_LIB "/vendor/lib/libfpc1080_jni.so"
 #define FPC1080_TEMPLATE_NAME "csfp.tpl"
+/* EF63 only: authoritative live attach/probe status, not a persistent property. */
+#define FPC1080_PRESENT_PATH "/sys/class/fpsensor/fpc1080/sensor_present"
 
 #define FPC1080_IOCTL_START_CAPTURE 0xFC00
 #define FPC1080_IOCTL_ABORT_CAPTURE 0xFC01
-#define FPC1080_IOCTL_START_NAVIGATION 0x4004FC04
-#define FPC1080_NAVIGATION_MODE_SWIPE 4
 
 #define FPC1080_FRAME_SIZE 1024
 #define FPC1080_MAX_FRAMES 500
@@ -78,14 +78,14 @@ typedef struct fpc_fingerprint_device_t {
 
     pthread_t worker;
     pthread_cond_t cond;
-    pthread_mutex_t lock;          // state, generation and identifiers below
+    pthread_mutex_t lock;          // state and identifiers below
+    pthread_mutex_t api_lock;      // serializes requests and user switches
     pthread_mutex_t engine_lock;   // serializes all calls into the engine
     worker_state_t state;
     uint32_t generation;           // bumped whenever the requested operation changes
+    bool worker_busy;              // includes callbacks and partial-enrollment cleanup
 
-    uint64_t op_id;
     uint64_t challenge;
-    uint64_t secure_user_id;
     uint64_t authenticator_id;
     uint32_t active_gid;
     uint32_t enroll_fid;

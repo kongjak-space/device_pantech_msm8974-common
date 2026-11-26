@@ -1,0 +1,14 @@
+on post-fs-data
+    chown system system /sys/devices/virtual/graphics/fb0/rgb
+    chmod 0660 /sys/devices/virtual/graphics/fb0/rgb
+    chown system system /sys/devices/virtual/graphics/fb0/cabc_ctl
+    chmod 0660 /sys/devices/virtual/graphics/fb0/cabc_ctl
+    chown system system /sys/devices/virtual/graphics/fb0/acl_ctl
+    chmod 0660 /sys/devices/virtual/graphics/fb0/acl_ctl
+    chown system system /sys/devices/virtual/graphics/fb0/hbm_ctl
+    chmod 0660 /sys/devices/virtual/graphics/fb0/hbm_ctl
+
+service vendor.livedisplay-hal-2-0-pantech /vendor/bin/hw/vendor.lineage.livedisplay@2.0-service.pantech
+    class hal
+    user system
+    group system

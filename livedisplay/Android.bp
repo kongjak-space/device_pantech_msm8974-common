@@ -1,0 +1,32 @@
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+
+cc_binary {
+    name: "vendor.lineage.livedisplay@2.0-service.pantech",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["vendor.lineage.livedisplay@2.0-service.pantech.rc"],
+    vintf_fragments: ["vendor.lineage.livedisplay@2.0-service.pantech.xml"],
+    defaults: ["hidl_defaults"],
+    cpp_std: "c++17",
+    srcs: [
+        ":vendor.lineage.livedisplay@2.0-sysfs-dcc",
+        "service.cpp",
+    ],
+    header_libs: ["vendor.lineage.livedisplay@2.0-sysfs-headers"],
+    shared_libs: [
+        "libbase",
+        "libbinder",
+        "libhidlbase",
+        "libutils",
+        "vendor.lineage.livedisplay@2.0",
+    ],
+}
+
+prebuilt_etc {
+    name: "vendor.lineage.livedisplay@2.0-service.pantech.sunlight.xml",
+    src: "vendor.lineage.livedisplay@2.0-service.pantech.sunlight.xml",
+    sub_dir: "vintf/manifest",
+    vendor: true,
+}

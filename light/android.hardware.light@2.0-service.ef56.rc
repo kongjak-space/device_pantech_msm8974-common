@@ -1,0 +1,60 @@
+on init
+    chown system system /sys/class/leds/lcd-backlight/brightness
+    chmod 0660 /sys/class/leds/lcd-backlight/brightness
+    chown system system /sys/class/leds/gpled_0/brightness
+    chmod 0660 /sys/class/leds/gpled_0/brightness
+    chown system system /sys/class/leds/gpled_1/brightness
+    chmod 0660 /sys/class/leds/gpled_1/brightness
+    chown system system /sys/class/leds/gpled_2/brightness
+    chmod 0660 /sys/class/leds/gpled_2/brightness
+    chown system system /sys/class/leds/gpled_3/brightness
+    chmod 0660 /sys/class/leds/gpled_3/brightness
+    chown system system /sys/class/leds/led:rgb_red/brightness
+    chmod 0660 /sys/class/leds/led:rgb_red/brightness
+    chown system system /sys/class/leds/led:rgb_red/pause_lo
+    chmod 0660 /sys/class/leds/led:rgb_red/pause_lo
+    chown system system /sys/class/leds/led:rgb_red/pause_hi
+    chmod 0660 /sys/class/leds/led:rgb_red/pause_hi
+    chown system system /sys/class/leds/led:rgb_red/start_idx
+    chmod 0660 /sys/class/leds/led:rgb_red/start_idx
+    chown system system /sys/class/leds/led:rgb_red/ramp_step_ms
+    chmod 0660 /sys/class/leds/led:rgb_red/ramp_step_ms
+    chown system system /sys/class/leds/led:rgb_red/lut_flags
+    chmod 0660 /sys/class/leds/led:rgb_red/lut_flags
+    chown system system /sys/class/leds/led:rgb_red/duty_pcts
+    chmod 0660 /sys/class/leds/led:rgb_red/duty_pcts
+    chown system system /sys/class/leds/led:rgb_green/brightness
+    chmod 0660 /sys/class/leds/led:rgb_green/brightness
+    chown system system /sys/class/leds/led:rgb_green/pause_lo
+    chmod 0660 /sys/class/leds/led:rgb_green/pause_lo
+    chown system system /sys/class/leds/led:rgb_green/pause_hi
+    chmod 0660 /sys/class/leds/led:rgb_green/pause_hi
+    chown system system /sys/class/leds/led:rgb_green/start_idx
+    chmod 0660 /sys/class/leds/led:rgb_green/start_idx
+    chown system system /sys/class/leds/led:rgb_green/ramp_step_ms
+    chmod 0660 /sys/class/leds/led:rgb_green/ramp_step_ms
+    chown system system /sys/class/leds/led:rgb_green/lut_flags
+    chmod 0660 /sys/class/leds/led:rgb_green/lut_flags
+    chown system system /sys/class/leds/led:rgb_green/duty_pcts
+    chmod 0660 /sys/class/leds/led:rgb_green/duty_pcts
+    chown system system /sys/class/leds/led:rgb_blue/brightness
+    chmod 0660 /sys/class/leds/led:rgb_blue/brightness
+    chown system system /sys/class/leds/led:rgb_blue/pause_lo
+    chmod 0660 /sys/class/leds/led:rgb_blue/pause_lo
+    chown system system /sys/class/leds/led:rgb_blue/pause_hi
+    chmod 0660 /sys/class/leds/led:rgb_blue/pause_hi
+    chown system system /sys/class/leds/led:rgb_blue/start_idx
+    chmod 0660 /sys/class/leds/led:rgb_blue/start_idx
+    chown system system /sys/class/leds/led:rgb_blue/ramp_step_ms
+    chmod 0660 /sys/class/leds/led:rgb_blue/ramp_step_ms
+    chown system system /sys/class/leds/led:rgb_blue/lut_flags
+    chmod 0660 /sys/class/leds/led:rgb_blue/lut_flags
+    chown system system /sys/class/leds/led:rgb_blue/duty_pcts
+    chmod 0660 /sys/class/leds/led:rgb_blue/duty_pcts
+
+service vendor.light-hal-2-0 /vendor/bin/hw/android.hardware.light@2.0-service.ef56 ef56
+    interface android.hardware.light@2.0::ILight default
+    class hal
+    user system
+    group system
+    shutdown critical

@@ -1,9 +1,3 @@
-# Lights
-/(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.(.*)           	u:object_r:hal_light_default_exec:s0
-/sys/class/leds/lcd-backlight(/.*)?                             			u:object_r:sysfs_leds:s0
-/sys/class/leds/led:rgb_(.*)								u:object_r:sysfs_leds:s0
-/sys/class/leds/(.*)									u:object_r:sysfs_leds:s0
-
 # Misc 
 /dev/block/platform/msm_sdcc\.1/by-name/emmclog         u:object_r:misc_block_device:s0
 /dev/block/platform/msm_sdcc\.1/by-name/rawdata         u:object_r:persist_block_device:s0
@@ -22,12 +16,20 @@
 /sys/devices/qpnp-rtc-[0-9]+/rtc/rtc0(/.*)?         u:object_r:sysfs_rtc:s0
 /(system/vendor|vendor)/bin/timekeep                u:object_r:timekeep_exec:s0
 
-# Fingerprint
-/dev/fpc1080        u:object_r:fpc1080_device:s0
-
 # IMS P-CSCF and profile helper, run by rild
 /(vendor|system/vendor)/bin/qmi_pcscf                    u:object_r:qmi_pcscf_exec:s0
 
 # Bluetooth NV of the WCNSS, read by btnvtool and hci_qcomm_init: give it the
 # same label on every terminal, older ones have it as persist_file
 /persist/\.bt_nv\.bin                                    u:object_r:persist_bluetooth_file:s0
+
+# LiveDisplay
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay@2\.0-service\.pantech    u:object_r:hal_lineage_livedisplay_sysfs_exec:s0
+
+# Lights
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.(.*)    u:object_r:hal_light_default_exec:s0
+/sys/class/leds/lcd-backlight(/.*)?    u:object_r:sysfs_leds:s0
+/sys/class/leds/led:rgb_(.*)    u:object_r:sysfs_leds:s0
+/sys/class/leds/(.*)    u:object_r:sysfs_leds:s0
+/dev/touch_fops    u:object_r:vendor_pantech_touch_device:s0
+/dev/fpc1080    u:object_r:fpc1080_device:s0

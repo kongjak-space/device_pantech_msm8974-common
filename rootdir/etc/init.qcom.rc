@@ -297,8 +297,6 @@ on post-fs-data
     write /sys/bus/msm_subsys/devices/subsys2/restart_level "related"
 
 # SKY LCD
-    chown system system /sys/class/graphics/fb0/cabc_ctl
-    chmod 0664 /sys/class/graphics/fb0/cabc_ctl
     chown system system /sys/class/graphics/fb0/sharpness_ctl
     chmod 0664 /sys/class/graphics/fb0/sharpness_ctl
     chown system system /sys/class/graphics/fb0/cmds_ctl
@@ -307,8 +305,6 @@ on post-fs-data
     chmod 0664 /sys/class/graphics/fb0/cmds_data
     chown radio system /sys/class/graphics/fb0/back_ctl
     chmod 0664 /sys/class/graphics/fb0/back_ctl
-    chown system system /sys/class/graphics/fb0/hbm_ctl
-    chmod 0664 /sys/class/graphics/fb0/hbm_ctl
 
 service ipo_daemon /system/bin/ipo_daemon
     class main

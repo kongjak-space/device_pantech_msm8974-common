@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="config_vpenSupportsDrawingMode">false</bool>
+    <integer name="config_vpenDrawingMode">2</integer>
+    <bool name="config_vpenDetachedNotification">true</bool>
+</resources>
