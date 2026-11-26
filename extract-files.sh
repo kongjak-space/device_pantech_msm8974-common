@@ -47,6 +47,23 @@ SRC_QC="${2:-$CM_ROOT/vendor/lge/hammerhead/proprietary}"
 # Initialize the helper for common device
 function blob_fixup() {
     case "${1}" in
+        vendor/bin/thermal-engine)
+            # Skip the minimum write when applying a maximum-frequency cap.
+            # A transient boost must not become the saved userspace minimum.
+            local code
+            code="$(od -An -tx1 -j $((0xa7e6)) -N8 "${2}" | tr -d ' \n')"
+            case "$code" in
+                4e4509dd54ae2021)
+                    printf '\xe0' | dd of="${2}" bs=1 seek=$((0xa7e9)) \
+                        count=1 conv=notrunc 2>/dev/null
+                    ;;
+                4e4509e054ae2021) ;;
+                *)
+                    echo "Unexpected thermal-engine CPU limit code: $code" >&2
+                    return 1
+                    ;;
+            esac
+            ;;
         vendor/lib/libmmcamera2_stats_algorithm.so)
             # aec_set_roi: drop the CAMIF to preview translation of the
             # touch point (blx at 0xaa3e), which gives 0 on these devices;
